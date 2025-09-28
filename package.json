@@ -3,11 +3,18 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "android": "react-native run-android",
+    "android": "react-native run-android --deviceId adb-RF8M3186QWK-Yjl0fE._adb-tls-connect._tcp",
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "logs": "react-native log-android",
+    "clean-android": "cd android && ./gradlew clean",
+    "rebuild-android": "npm run clean-android && npm run android",
+    "dev:metro": "npm run start",
+    "dev:logs": "npm run logs",
+    "dev:android": "npm-run-all --parallel dev:metro dev:logs",
+    "android:with-logs": "npm run android && npm run logs"
   },
   "dependencies": {
     "react": "19.1.0",
